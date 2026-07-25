@@ -17,12 +17,12 @@ rubbery. A Prony series is a way of describing that whole behavior as a sum of
 20 simple "spring + dashpot" elements, each active at its own timescale. The
 challenge is finding the strength of each of those 20 elements from real,
 noisy experimental data — a step that's numerically unstable if you don't do
-it carefully (see `weese_maxwell_fit.py` for the full explanation in the
+it carefully (see `maxwell_fit.py` for the full explanation in the
 docstring).
 
 ## Files
 
-**`weese_maxwell_fit.py`** — reads a CSV of digitized master curve data
+**`maxwell_fit.py`** — reads a CSV of digitized master curve data
 (frequency vs. storage modulus, frequency vs. tan delta) and automatically
 fits a 20-term Prony series to it, using a regularized least-squares method
 so the result comes out smooth and physically sensible instead of noisy and
@@ -32,10 +32,10 @@ fitting parameters).
 
 Run it with:
 ```
-python weese_maxwell_fit.py plot-data.csv
+python maxwell_fit.py plot-data.csv
 ```
 
-**`weese_maxwell_fit_simple.py`** — the exact same fit, same results,
+**`maxwell_fit_simple.py`** — the exact same fit, same results,
 just written with plain loops and long variable names instead of compact
 NumPy code, if you want to follow the logic step by step.
 
